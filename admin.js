@@ -1848,3 +1848,13 @@ function continuarReporte_(codigo, situacion) {
       : (usuarioActual_().rol === 'admin' ? '✅ Aprobar y Enviar al Cliente' : '📤 Enviar al Administrador');
   };
 })();
+
+// Enlace "Ver fotos cargadas" para la revisión del socio
+function enlaceFotosHTML_(reporte) {
+  const url = String((reporte && reporte['Carpeta URL']) || '').trim();
+  if (!/^https:\/\/drive\.google\.com\/[^\s"'<>]+$/.test(url)) {
+    return '<div style="margin-top:8px;color:#777">Fotos: sin carpeta de fotos</div>';
+  }
+  return '<div style="margin-top:8px"><a href="' + url + '" target="_blank" rel="noopener" ' +
+    'style="color:#D46A0F;font-weight:700;text-decoration:none">📷 Ver fotos cargadas</a></div>';
+}
